@@ -10,7 +10,7 @@ export function viewEdit(id) {
   const s = isNew ? null : getSet(id);
   if (!isNew && !s) return go('');
   const draft = {
-    title: s?.title || '', desc: s?.desc || '', termLang: s?.termLang || 'it', defLang: s?.defLang || 'de',
+    title: s?.title || '', desc: s?.desc || '', termLang: s?.termLang || DB.settings.area, defLang: s?.defLang || 'de',
     rows: s ? s.cards.map(c => ({ id: c.id, term: c.term, def: c.def })) : [0, 1, 2].map(() => ({ id: null, term: '', def: '' })),
   };
   let showImport = isNew, importText = '', ocrBusy = false, scan = null; // scan: { pairs: [{term, def, on}], unpaired: [] }

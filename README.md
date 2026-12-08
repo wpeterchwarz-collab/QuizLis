@@ -3,6 +3,8 @@
 Vokabel-Lern-App (PWA) im Stil bekannter Karteikarten-Apps – gebaut für Italienisch, funktioniert für jede Sprache. Läuft komplett im Browser bzw. als App auf dem iPhone, offline, ohne Konto und ohne Kosten.
 
 **Funktionen**
+- Zwei Bereiche: **Italienisch** und **Englisch**; englische Vokabellisten als Textdateien laden (eine Datei = ein Set)
+- Englisch-Kommunikationsprüfung: Themenkarten mit NEWS, Monolog-Trainer (Zeituhr, Aufnahme, Selbstcheck), Dialog-Trainer (Gegenargumente mit Vorlesen)
 - Karteikarten mit Umdrehen und Wischen
 - Lernen mit wählbarem **Lernziel** pro Set (jederzeit umschaltbar):
   - *Langfristig merken*: Wiederholung in wachsenden Abständen (1, 2, 4, 7 … Tage); „gelernt“ = an 3 Tagen gewusst
@@ -32,7 +34,8 @@ js/
   ocr.js       Foto-Texterkennung (Tesseract.js, wird bei Bedarf geladen)
   ocr-image.js Bildaufbereitung: Licht ausgleichen, Rauschen entfernen, Schräglage schätzen
   ocr-pairs.js Wortpositionen → Spalten → Vokabelpaare, Sprach-Erkennung, Lesefehler-Korrektur
-  views/       eine Datei pro Ansicht (home, set, edit, cards, learn, test, match, games, library, settings)
+  topics.js    Themen der Kommunikationsprüfung
+  views/       eine Datei pro Ansicht (home, set, edit, cards, learn, test, match, games, library, settings, exam)
 tests/
   unit/        node:test – Logik, Datenreparatur, Release-Checks
   e2e/         Playwright – alle Modi im iPhone-Format, Offline, Sicherung, Foto-Import

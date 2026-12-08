@@ -469,3 +469,25 @@ textarea { min-height: 170px; font-family: ui-monospace, Menlo, monospace; font-
 .goal-progress span { display: block; margin-top: 6px; font-size: 14px; }
 .goal-line { margin: 4px 0 12px; line-height: 1.5; }
 .goal-line a { color: var(--primary); font-weight: 700; }
+
+/* Englisch: Bereichsumschalter und Prüfungstraining */
+.area-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 12px; border-radius: 12px; background: var(--surface-2); }
+.area-tabs button { min-height: 40px; border-radius: 9px; font-weight: 800; color: var(--muted); }
+.area-tabs button.on { background: var(--surface); color: var(--primary); box-shadow: var(--shadow); }
+.exam-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.exam-grid .mode { flex-direction: column; gap: 6px; padding: 12px 4px; font-size: 13px; text-align: center; }
+.topic-sec { padding: 14px 16px; margin: 12px 0; overflow-wrap: anywhere; }
+.topic-sec ul { padding-left: 20px; margin: 8px 0; }
+.topic-sec summary { font-weight: 800; cursor: pointer; }
+.news { background: var(--warn-soft); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.news b { color: var(--warn-text); }
+.news p { margin: 4px 0; }
+.news a { color: var(--primary); font-weight: 700; font-size: 13px; }
+.pro-con { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.clock { font-size: 44px; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; }
+.clock.over { color: var(--bad); }
+.quote { font-size: 19px; font-weight: 700; margin: 6px 0 12px; }
+.cartoon { display: block; width: 100%; border-radius: 12px; margin-top: 8px; }
+.notes { min-height: 110px; resize: vertical; margin-top: 4px; }
+.steps { padding-left: 36px; }
+.player { width: 100%; }

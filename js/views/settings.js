@@ -3,6 +3,8 @@ import { APP_VERSION } from '../core.js';
 import { DB, save, replaceDB } from '../store.js';
 import { $, setView, render, go, topbar, toast, speak, ICON } from '../ui.js';
 
+const VOICE = { it: ['Ciao! Come stai? Oggi impariamo l\'italiano.', 'it'], en: ['Hello! How are you? Today we are practising English.', 'en'] };
+
 export function viewSettings() {
   const st = DB.settings;
   const total = DB.sets.reduce((n, s) => n + s.cards.length, 0);
@@ -12,11 +14,11 @@ export function viewSettings() {
       <div class="card form-card">
         <h2>Lernen</h2>
         <div class="switch-row settings-row"><div>Antworten auf<small>Was du im Lernen-Modus und in den Spielen eintippst</small></div>
-          <select id="s-aw" aria-label="Antworten auf">${opt('term', 'Begriff (Italienisch)', st.answerWith)}${opt('def', 'Definition (Deutsch)', st.answerWith)}${opt('mixed', 'Gemischt', st.answerWith)}</select></div>
+          <select id="s-aw" aria-label="Antworten auf">${opt('term', 'Begriff (Fremdsprache)', st.answerWith)}${opt('def', 'Definition (Deutsch)', st.answerWith)}${opt('mixed', 'Gemischt', st.answerWith)}</select></div>
         <div class="switch-row settings-row"><div>Wörter pro Lernrunde<small>Mehr Wörter = schnellerer Fortschritt, längere Runden</small></div>
           <select id="s-round" aria-label="Wörter pro Lernrunde">${opt(10, '10', st.roundSize)}${opt(20, '20', st.roundSize)}${opt(30, '30', st.roundSize)}</select></div>
         <div class="switch-row"><label for="s-strict">Akzente streng prüfen<small>Aus: „citta“ statt „città“ zählt als richtig (mit Hinweis)</small></label><input type="checkbox" class="switch" id="s-strict" ${st.strictAccents ? 'checked' : ''}></div>
-        <div class="switch-row"><label for="s-auto">Automatisch vorlesen<small>Italienische Wörter werden sofort vorgesprochen</small></label><input type="checkbox" class="switch" id="s-auto" ${st.autoSpeak ? 'checked' : ''}></div>
+        <div class="switch-row"><label for="s-auto">Automatisch vorlesen<small>Fremdsprachige Wörter werden sofort vorgesprochen</small></label><input type="checkbox" class="switch" id="s-auto" ${st.autoSpeak ? 'checked' : ''}></div>
         <div class="switch-row settings-row"><div>Sprechtempo</div>
           <select id="s-rate" aria-label="Sprechtempo">${opt(0.7, 'Langsam', st.speechRate)}${opt(0.9, 'Normal', st.speechRate)}${opt(1.05, 'Schnell', st.speechRate)}</select></div>
         <button class="btn btn-ghost btn-block" data-act="testVoice">${ICON.speaker} Stimme testen</button>
@@ -35,7 +37,7 @@ export function viewSettings() {
       </div>
       <p class="muted small" style="text-align:center;margin-top:24px">QuizLis ${APP_VERSION} · Daten bleiben auf deinem Gerät</p>
     </main>`, {
-    testVoice: () => speak('Ciao! Come stai? Oggi impariamo l\'italiano.', 'it'),
+    testVoice: () => speak(...VOICE[st.area]),
     export: exportBackup,
     import: () => $('#s-file').click(),
     resetProgress: () => {
@@ -48,7 +50,7 @@ export function viewSettings() {
   $('#s-round').addEventListener('change', e => { st.roundSize = +e.target.value; save(); });
   $('#s-strict').addEventListener('change', e => { st.strictAccents = e.target.checked; save(); });
   $('#s-auto').addEventListener('change', e => { st.autoSpeak = e.target.checked; save(); });
-  $('#s-rate').addEventListener('change', e => { st.speechRate = +e.target.value; save(); speak('Ciao, come stai?', 'it'); });
+  $('#s-rate').addEventListener('change', e => { st.speechRate = +e.target.value; save(); speak(...VOICE[st.area]); });
   $('#s-file').addEventListener('change', async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     try {

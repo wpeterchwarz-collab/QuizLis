@@ -1,6 +1,6 @@
 {
   "name": "quizlis",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Vokabel-Lern-App (PWA) – Karteikarten, Lernen, Test, Spiele",
   "type": "module",

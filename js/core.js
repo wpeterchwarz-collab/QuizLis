@@ -1,7 +1,7 @@
 /* Reine Lernlogik – kein DOM, vollständig per Unit-Test prüfbar. */
 import { DAY, uid, shuffle, startOfDay, dayKey } from './util.js';
 
-export const APP_VERSION = '1.4.0';
+export const APP_VERSION = '2.0.0';
 export const LANGS = { it: 'Italienisch', de: 'Deutsch', en: 'Englisch', fr: 'Französisch', es: 'Spanisch' };
 export const SPEECH = { it: 'it-IT', de: 'de-DE', en: 'en-GB', fr: 'fr-FR', es: 'es-ES' };
 export const ACCENTS = { it: ['à', 'è', 'é', 'ì', 'ò', 'ù'], fr: ['à', 'â', 'ç', 'é', 'è', 'ê', 'ë', 'î', 'ï', 'ô', 'ù', 'û'], es: ['á', 'é', 'í', 'ñ', 'ó', 'ú', 'ü', '¿', '¡'], de: ['ä', 'ö', 'ü', 'ß'], en: [] };
@@ -11,7 +11,10 @@ export const GRADE_TEXT = { 1: 'Sehr gut', 2: 'Gut', 3: 'Befriedigend', 4: 'Ausr
 
 /* ---------- Datenmodell ---------- */
 export const newCard = (term = '', def = '') => ({ id: uid(), term, def, box: 0, due: 0, seen: false, ok: 0, bad: 0 });
-export const defaultSettings = () => ({ answerWith: 'term', strictAccents: false, autoSpeak: false, cardFront: 'term', speechRate: 0.9, hideInstall: false, roundSize: 10 });
+export const defaultSettings = () => ({ answerWith: 'term', strictAccents: false, autoSpeak: false, cardFront: 'term', speechRate: 0.9, hideInstall: false, roundSize: 10, area: 'it' });
+/* Lernbereich auf der Startseite: Englisch zeigt englische Sets, Italienisch alle übrigen */
+export const AREAS = { it: 'Italienisch', en: 'Englisch' };
+export const areaOf = set => (set.termLang === 'en' ? 'en' : 'it');
 export const ROUND_SIZES = [10, 20, 30];
 /* Lernziel je Set: 'long' = langfristig merken (Wiederholung in wachsenden Abständen), 'short' = für eine Prüfung pauken (ohne Wartezeiten) */
 export const GOALS = { long: 'Langfristig merken', short: 'Für eine Prüfung pauken' };
@@ -45,6 +48,7 @@ export function normalizeData(input) {
       cardFront: st.cardFront === 'def' ? 'def' : 'term',
       speechRate: [0.7, 0.9, 1.05].includes(+st.speechRate) ? +st.speechRate : s0.speechRate,
       hideInstall: !!st.hideInstall,
+      area: st.area === 'en' ? 'en' : 'it',
       roundSize: ROUND_SIZES.includes(+st.roundSize) ? +st.roundSize : s0.roundSize,
     },
     stats: { streak: num(d.stats?.streak), lastDay: typeof d.stats?.lastDay === 'string' ? d.stats.lastDay : null, days: (d.stats?.days && typeof d.stats.days === 'object') ? d.stats.days : {} },
@@ -116,8 +120,15 @@ export const stripArticle = (v, lang) => ARTICLES[lang] ? v.replace(ARTICLES[lan
 /* Erlaubte Antwortvarianten: „/“, „;“ und „oder“ trennen immer Alternativen.
    Kommas nur bei deutschen Antworten (Synonyme wie „Gewinn, Verdienst“) – und nur, wenn der Teil
    nicht viel kürzer ist als der längste (sonst würde „dass“ für „ich denke, dass“ zählen). */
+/* Platzhalter wie „sb/sth“ oder „jdn/etw“ dürfen nicht als eigene Antwort zählen */
+const stripPlaceholders = (v, lang) => {
+  let out = v;
+  if (lang === 'en') out = v.replace(/(^|\s)(sb|sth|somebody|something)(\/(sb|sth|somebody|something))*(?=\s|$|[,;/])/g, '$1');
+  if (lang === 'de') out = v.replace(/\b(jdn|jdm|etw)(\/(jdn|jdm|etw))+(?=\s|$|[,;])/g, 'etw');
+  return out.replace(/\s+/g, ' ').trim() || v;
+};
 export function variants(answer, lang) {
-  const base = normAns(answer);
+  const base = stripPlaceholders(normAns(answer), lang);
   const parts = new Set([base]);
   for (const p of base.split(/[/;]|\s+oder\s+/).map(x => x.trim()).filter(Boolean)) {
     parts.add(p);
@@ -136,6 +147,7 @@ export function variants(answer, lang) {
 export const isCorrect = r => r === 'ok' || r === 'accent-ok';
 export function checkAnswer(input, answer, lang, { strictAccents = false } = {}) {
   let i = normAns(input); if (!i) return 'wrong';
+  i = stripPlaceholders(i, lang);
   if (lang === 'de') i = stripArticle(i, 'de');
   const vs = variants(answer, lang);
   const inParts = i.split(/[/,;]/).map(x => x.trim()).filter(Boolean);

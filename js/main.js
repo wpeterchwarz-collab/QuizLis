@@ -11,12 +11,14 @@ import { viewMatch } from './views/match.js';
 import { viewBlast, viewGravity } from './views/games.js';
 import { viewLibrary } from './views/library.js';
 import { viewSettings } from './views/settings.js';
+import { viewTopic, viewMonolog, viewDialog } from './views/exam.js';
 
 onStoreError(toast);
 registerRoutes({
   '': viewHome, set: viewSet, edit: viewEdit, cards: viewCards, learn: viewLearn,
   test: viewTestSetup, testrun: viewTestRun, match: viewMatch, blast: viewBlast, gravity: viewGravity,
   library: viewLibrary, settings: viewSettings,
+  topic: viewTopic, monolog: viewMonolog, dialog: viewDialog,
 });
 initUI();
 render();
@@ -28,7 +30,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if (!hadController || reloading) return;
     reloading = true;
     /* Neue Version aktiv: auf ruhigen Seiten sofort neu laden, sonst beim nächsten Start */
-    if (!/learn|test|cards|match|blast|gravity|edit/.test(location.hash)) location.reload();
+    if (!/learn|test|cards|match|blast|gravity|edit|monolog|dialog/.test(location.hash)) location.reload();
     else toast('Update installiert – wird beim nächsten Start aktiv');
   });
   navigator.serviceWorker.register('./sw.js').then(r => r.update()).catch(() => {});

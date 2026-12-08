@@ -72,3 +72,11 @@ test('normAns vereinheitlicht Satzzeichen', () => {
 test('variants liefert keine leeren Einträge', () => {
   for (const v of variants('a / / b ;', 'de')) assert.ok(v.length > 0);
 });
+
+test('Platzhalter wie sb/sth zählen nicht als Antwort', () => {
+  assert.equal(checkAnswer('sth', 'to influence sb/sth', 'en'), 'wrong');
+  assert.equal(checkAnswer('to influence', 'to influence sb/sth', 'en'), 'ok');
+  assert.equal(checkAnswer('to influence sb/sth', 'to influence sb/sth', 'en'), 'ok');
+  assert.equal(checkAnswer('jdn', 'jdn/etw beeinflussen', 'de'), 'wrong');
+  assert.equal(checkAnswer('etw beeinflussen', 'jdn/etw beeinflussen', 'de'), 'ok');
+});
