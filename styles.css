@@ -327,7 +327,7 @@ textarea { min-height: 170px; font-family: ui-monospace, Menlo, monospace; font-
 .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .2s; }
 .switch:checked { background: var(--ok); }
 .switch:checked::after { transform: translateX(20px); }
-.settings-row select { width: auto; min-width: 140px; }
+.settings-row select { width: auto; min-width: 140px; max-width: 55%; }
 
 /* Edit */
 .edit-head { padding: 16px; margin: 8px 0 12px; }
