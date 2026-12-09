@@ -37,6 +37,7 @@ test('Klausurmodus: Fehler werden ausgewertet und können geübt werden', async 
   await page.locator('input[name=types][value=mc]').uncheck();
   await page.locator('input[name=types][value=write]').uncheck();
   await page.getByRole('button', { name: 'Test starten' }).click();
+  await expect(page.locator('.tq')).toHaveCount(6); /* erst antworten, wenn alle Fragen da sind */
   await answerAll(page, await answers(page), { wrong: 2 });
   await page.getByRole('button', { name: 'Test abgeben' }).click();
   await expect(page.locator('.rq.bad')).toHaveCount(2);
