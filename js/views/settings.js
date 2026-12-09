@@ -43,7 +43,7 @@ export function viewSettings() {
     resetProgress: () => {
       if (!confirm('Lernfortschritt aller Sets wirklich zurücksetzen?')) return;
       DB.sets.forEach(s => { s.lastTest = null; s.cards.forEach(c => Object.assign(c, { box: 0, due: 0, seen: false, ok: 0, bad: 0 })); });
-      DB.best = {}; DB.stats = { streak: 0, lastDay: null, days: {} }; save(); toast('Fortschritt zurückgesetzt'); render();
+      DB.know = {}; DB.units = {}; DB.best = {}; DB.stats = { streak: 0, lastDay: null, days: {} }; save(); toast('Fortschritt zurückgesetzt'); render();
     },
   });
   $('#s-aw').addEventListener('change', e => { st.answerWith = e.target.value; save(); });

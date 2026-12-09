@@ -1,6 +1,7 @@
 /* Englisch-Kommunikationsprüfung: Themenkarten, Monolog- und Dialog-Trainer */
 import { esc, fmtTime, shuffle } from '../util.js';
 import { TOPICS, PHRASES, NEWS_DATE, topicByN } from '../topics.js';
+import { lessonTopic } from '../lessons.js';
 import { $, $$, setView, go, topbar, toast, speak, speakBtn, onCleanup, stopSpeech } from '../ui.js';
 
 const MODES = { topic: 'Themenkarten', monolog: 'Monolog-Trainer', dialog: 'Dialog-Trainer' };
@@ -26,6 +27,7 @@ export function viewTopic(n) {
       ${t.card.length ? `<p class="muted small">NEWS Stand ${NEWS_DATE}</p>${t.card.map(section).join('')}` : '<div class="empty card">Die Themenkarte folgt. Monolog und Dialog kannst du schon üben.</div>'}
       <h2>Diskussionsfragen</h2>
       ${t.debates.map(d => `<div class="card topic-sec" lang="en"><b>${esc(d.q)}</b><div class="pro-con"><div><b>Pro</b><ul>${d.pro.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div><div><b>Contra</b><ul>${d.con.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div></div></div>`).join('')}
+      ${lessonTopic(t.n) ? `<a class="btn btn-primary btn-block" href="#wissen/${t.n}">Wissen trainieren</a>` : ''}
       <a class="btn btn-primary btn-block" href="#monolog/${t.n}">Monolog üben</a>
       <a class="btn btn-ghost btn-block" href="#dialog/${t.n}">Dialog üben</a>
     </main>`);

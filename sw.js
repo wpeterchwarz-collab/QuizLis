@@ -1,7 +1,7 @@
 /* QuizLis Service Worker – macht die App offline-fähig.
    VERSION muss mit APP_VERSION in js/core.js übereinstimmen (wird per Test geprüft).
    Jede neue Version lädt alle Dateien frisch und aktualisiert die App beim Nutzer. */
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 const CACHE = `quizlis-v${VERSION}`;
 const ASSETS = [
   './',
@@ -13,7 +13,9 @@ const ASSETS = [
   './js/main.js',
   './js/ocr-image.js',
   './js/ocr-pairs.js',
+  './js/lessons.js',
   './js/ocr.js',
+  './js/recorder.js',
   './js/store.js',
   './js/topics.js',
   './js/ui.js',
@@ -24,6 +26,7 @@ const ASSETS = [
   './js/views/exam.js',
   './js/views/games.js',
   './js/views/home.js',
+  './js/views/knowledge.js',
   './js/views/learn.js',
   './js/views/library.js',
   './js/views/match.js',

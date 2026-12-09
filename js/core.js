@@ -1,7 +1,7 @@
 /* Reine Lernlogik – kein DOM, vollständig per Unit-Test prüfbar. */
 import { DAY, uid, shuffle, startOfDay, dayKey } from './util.js';
 
-export const APP_VERSION = '2.0.0';
+export const APP_VERSION = '2.1.0';
 export const LANGS = { it: 'Italienisch', de: 'Deutsch', en: 'Englisch', fr: 'Französisch', es: 'Spanisch' };
 export const SPEECH = { it: 'it-IT', de: 'de-DE', en: 'en-GB', fr: 'fr-FR', es: 'es-ES' };
 export const ACCENTS = { it: ['à', 'è', 'é', 'ì', 'ò', 'ù'], fr: ['à', 'â', 'ç', 'é', 'è', 'ê', 'ë', 'î', 'ï', 'ô', 'ù', 'û'], es: ['á', 'é', 'í', 'ñ', 'ó', 'ú', 'ü', '¿', '¡'], de: ['ä', 'ö', 'ü', 'ß'], en: [] };
@@ -21,6 +21,15 @@ export const GOALS = { long: 'Langfristig merken', short: 'Für eine Prüfung pa
 const safeId = id => (typeof id === 'string' && /^[a-z0-9_-]{4,40}$/i.test(id)) ? id : uid();
 const safeLang = (l, fb) => (l in LANGS ? l : fb);
 const num = (v, fb = 0) => (Number.isFinite(+v) ? +v : fb);
+
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+const goodKey = k => /^[a-z0-9_-]{2,40}$/i.test(k);
+/* Wissensfragen: Lernstand je Frage (wie bei Karten) */
+const normKnow = k => isObj(k) ? Object.fromEntries(Object.entries(k).filter(([id, v]) => goodKey(id) && isObj(v)).map(([id, v]) => [id, {
+  box: Math.min(Math.max(0, Math.trunc(num(v.box))), INTERVALS.length - 1), due: num(v.due), seen: !!v.seen, ok: num(v.ok), bad: num(v.bad) }])) : {};
+/* Lerneinheiten: wann abgeschlossen, wann die Sprechaufgabe geübt wurde */
+const normUnits = u => isObj(u) ? Object.fromEntries(Object.entries(u).filter(([id, v]) => goodKey(id) && isObj(v)).map(([id, v]) => [id, {
+  done: num(v.done), talks: (Array.isArray(v.talks) ? v.talks : []).map(Number).filter(Number.isFinite).slice(-20) }])) : {};
 
 /* Repariert/vereinheitlicht gespeicherte oder importierte Daten (auch aus fremden Sicherungen). */
 export function normalizeData(input) {
@@ -52,6 +61,7 @@ export function normalizeData(input) {
       roundSize: ROUND_SIZES.includes(+st.roundSize) ? +st.roundSize : s0.roundSize,
     },
     stats: { streak: num(d.stats?.streak), lastDay: typeof d.stats?.lastDay === 'string' ? d.stats.lastDay : null, days: (d.stats?.days && typeof d.stats.days === 'object') ? d.stats.days : {} },
+    know: normKnow(d.know), units: normUnits(d.units),
     best: (d.best && typeof d.best === 'object') ? Object.fromEntries(Object.entries(d.best).filter(([, v]) => Number.isFinite(+v))) : {},
   };
 }

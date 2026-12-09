@@ -4,6 +4,7 @@ Vokabel-Lern-App (PWA) im Stil bekannter Karteikarten-Apps – gebaut für Itali
 
 **Funktionen**
 - Zwei Bereiche: **Italienisch** und **Englisch**; englische Vokabellisten als Textdateien laden (eine Datei = ein Set)
+- Wissen trainieren (Topic 4 USA): Lerneinheiten mit Raten → Lesen → Abfragen → laut Erklären, Wiederholung der Fragen in wachsenden Abständen, Sprechaufgaben nach 1, 3, 7, 14 Tagen
 - Englisch-Kommunikationsprüfung: Themenkarten mit NEWS, Monolog-Trainer (Zeituhr, Aufnahme, Selbstcheck), Dialog-Trainer (Gegenargumente mit Vorlesen)
 - Karteikarten mit Umdrehen und Wischen
 - Lernen mit wählbarem **Lernziel** pro Set (jederzeit umschaltbar):
@@ -35,6 +36,8 @@ js/
   ocr-image.js Bildaufbereitung: Licht ausgleichen, Rauschen entfernen, Schräglage schätzen
   ocr-pairs.js Wortpositionen → Spalten → Vokabelpaare, Sprach-Erkennung, Lesefehler-Korrektur
   topics.js    Themen der Kommunikationsprüfung
+  lessons.js   Lerneinheiten fürs Allgemeinwissen
+  recorder.js  Sprachaufnahme (nur im Speicher)
   views/       eine Datei pro Ansicht (home, set, edit, cards, learn, test, match, games, library, settings, exam)
 tests/
   unit/        node:test – Logik, Datenreparatur, Release-Checks

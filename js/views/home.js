@@ -1,6 +1,7 @@
 import { esc, dayKey, uid } from '../util.js';
 import { cardState, isDue, currentStreak, parseImport, newCard, areaOf, AREAS } from '../core.js';
 import { DB, save } from '../store.js';
+import { knowledgeStatus } from './knowledge.js';
 import { $, setView, render, go, toast, ICON, LOGO, isStandalone, isIOS } from '../ui.js';
 
 export function viewHome() {
@@ -23,8 +24,11 @@ export function viewHome() {
   }).join('') : `<div class="empty card">Noch keine Sets.<br>${area === 'en' ? 'Lade deine Vokabeldateien oder leg ein eigenes Set an.' : 'Leg ein eigenes Set an oder hol dir eins aus der Bibliothek.'}</div>`;
 
   const tabs = `<nav class="area-tabs" aria-label="Sprache">${Object.entries(AREAS).map(([k, v]) => `<button data-act="area" data-a="${k}" class="${k === area ? 'on' : ''}" aria-pressed="${k === area}">${v}</button>`).join('')}</nav>`;
-  const exam = area === 'en' ? `<div class="section-head"><h2>Kommunikationsprüfung · März 2027</h2></div>
-      <div class="mode-grid exam-grid"><a class="mode" href="#topic">${ICON.cards}Themenkarten</a><a class="mode" href="#monolog">${ICON.speaker}Monolog</a><a class="mode" href="#dialog">${ICON.swap}Dialog</a></div>` : '';
+  const ks = area === 'en' ? knowledgeStatus() : null;
+  const ksLine = ks && (ks.questions || ks.talks) ? `<div class="card know-due"><div><b>Wissen: heute fällig</b><span class="muted small">${[ks.questions && `${ks.questions} ${ks.questions === 1 ? 'Frage' : 'Fragen'}`, ks.talks && `${ks.talks} ${ks.talks === 1 ? 'Sprechaufgabe' : 'Sprechaufgaben'}`].filter(Boolean).join(' · ')}</span></div>
+      <a class="btn btn-primary btn-sm" href="${ks.questions ? '#quiz/mix' : '#wissen/4'}">Los</a></div>` : '';
+  const exam = area === 'en' ? `<div class="section-head"><h2>Kommunikationsprüfung · März 2027</h2></div>${ksLine}
+      <div class="mode-grid exam-grid"><a class="mode" href="#wissen">${ICON.learn}Wissen</a><a class="mode" href="#topic">${ICON.cards}Themenkarten</a><a class="mode" href="#monolog">${ICON.speaker}Monolog</a><a class="mode" href="#dialog">${ICON.swap}Dialog</a></div>` : '';
   const listBtn = area === 'en'
     ? `<label class="btn btn-ghost btn-sm">${ICON.upload} Dateien<input type="file" id="h-files" accept=".txt,.tsv,text/plain" multiple hidden></label>`
     : `<a class="btn btn-ghost btn-sm" href="#library">${ICON.cards} Bibliothek</a>`;
